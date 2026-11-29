@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>GridPulse Energy Analytics</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f6f8;min-height:100vh;color:#263238}
+header{background:#2c3e50;color:white;text-align:center;padding:30px}
+header h1{font-size:32px;margin-bottom:8px} header p{font-size:17px}
+nav{background:#34495e;text-align:center;padding:12px} nav a{color:white;text-decoration:none;margin:0 12px}
+.container{width:92%;max-width:1100px;margin:40px auto}
+.box,.form-box,.table-box{background:white;padding:35px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.12);margin-bottom:25px}
+h2{text-align:center;color:#2c3e50;margin-bottom:25px}
+.button,button{display:inline-block;padding:13px 22px;background:#3498db;color:white;text-decoration:none;border:0;border-radius:6px;cursor:pointer;font-size:16px}
+.button.green{background:#27ae60}.button.red{background:#e74c3c}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:6px;font-size:16px;margin:7px 0 16px}
+label{display:block;font-weight:bold;color:#34495e}
+table{width:100%;border-collapse:collapse} th{background:#3498db;color:white;padding:13px;text-align:left} td{padding:12px;border-bottom:1px solid #ddd}
+.high{background:#ffe5e5;color:#b42318;font-weight:bold}.normal{background:#e8f7ed;color:#18794e;font-weight:bold}
+.message{padding:12px;background:#e8f7ed;color:#18794e;border-radius:6px;margin-bottom:15px}
+.error{padding:12px;background:#ffe5e5;color:#b42318;border-radius:6px;margin-bottom:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.10);text-align:center}.card h3{color:#2c3e50;margin-bottom:12px}
+@media(max-width:700px){table{font-size:13px}.container{width:96%}nav a{display:inline-block;margin:5px}}
+</style></head>
+<body><header><h1>GridPulse Energy Analytics</h1><p>Smart Grid Energy Telemetry & Anomaly Monitoring</p></header>
+<nav><a href="/ui/">Home</a><a href="/ui/meters">Smart Meters</a><a href="/ui/usage">Telemetry</a><a href="/ui/alerts">Alerts</a>
+<span th:if="${loggedIn}"><a href="/ui/logout">Logout</a></span><span th:unless="${loggedIn}"><a href="/ui/login">Login</a></span></nav>
+<div class="container"><div class="box"><h2>Enterprise Smart Grid Platform</h2>
+<p style="text-align:center;color:#555;margin-bottom:30px">Manage smart meters, record energy telemetry and monitor threshold breaches.</p>
+<div class="cards"><div class="card"><h3>Smart Meters</h3><p>Register and view meters.</p><br><a class="button" href="/ui/meters">Open</a></div>
+<div class="card"><h3>Telemetry</h3><p>Log electricity consumption.</p><br><a class="button" href="/ui/usage">Open</a></div>
+<div class="card"><h3>Anomaly Alerts</h3><p>Review threshold breach alerts.</p><br><a class="button red" href="/ui/alerts">Open</a></div></div>
+<div th:if="${!loggedIn}" style="text-align:center;margin-top:30px"><a class="button green" href="/ui/register">Create Account</a> <a class="button" href="/ui/login">Login</a></div>
+</div></div></body></html>
